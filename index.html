@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los Tiburones 3E · Planificación de la EF</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--fg:#0f2233;--mut:#5b6b7a;--bd:#d5dde4;--acc:#0b6e8a;--ent:#b3261e;--cls:#2457c5;--tra:#18794e;--ret:#a15c07;--sel:#e3f1f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1721;--card:#142634;--fg:#e6eef4;--mut:#93a6b5;--bd:#26394a;--acc:#4cc0dd;--ent:#ff8a80;--cls:#8ab4ff;--tra:#6fd3a2;--ret:#f2b45c;--sel:#17384a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1721;--card:#142634;--fg:#e6eef4;--mut:#93a6b5;--bd:#26394a;--acc:#4cc0dd;--ent:#ff8a80;--cls:#8ab4ff;--tra:#6fd3a2;--ret:#f2b45c;--sel:#17384a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "Bricolage Grotesque",system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:26px;font-weight:800;margin:0 0 2px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);flex:1 1 100%}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font:inherit;font-weight:600;padding:8px 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--fg);border-color:var(--acc)}
+select{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:6px 8px}
+.leg{display:flex;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.box h2{font-size:17px;margin:0 0 8px}
+.t{display:flex;gap:10px;align-items:flex-start;padding:8px 0 8px 10px;border-left:4px solid var(--bd);margin:6px 0;cursor:pointer}
+.t input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--acc)}
+.t.ent{border-color:var(--ent)}.t.cls{border-color:var(--cls)}.t.tra{border-color:var(--tra)}.t.ret{border-color:var(--ret)}
+.t.ent b.w{color:var(--ent)}
+.t input:checked+span{text-decoration:line-through;color:var(--mut)}
+b.w{font-weight:800;margin-right:4px}
+.cd{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd)}
+.cd:last-child{border:0}.cd em{font-style:normal;font-weight:800;color:var(--ent);white-space:nowrap}
+.day{margin:0 0 12px}.day h3{font-size:14px;margin:0;padding:6px 0;color:var(--mut);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg)}
+.day.today h3{color:var(--acc)}.day.past{opacity:.55}
+.mn{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.mn button{font:inherit;font-weight:600;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:6px 12px;cursor:pointer}
+.mn button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.gw{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(92px,1fr));gap:4px;min-width:660px}
+.gh{font-weight:600;color:var(--mut);font-size:13px;padding:2px 4px}
+.c{min-height:92px;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:4px;cursor:pointer;overflow:hidden}
+.c.o{opacity:.35;cursor:default}.c.td{outline:2px solid var(--acc)}.c.sl{background:var(--sel)}
+.c .n{font-size:12px;font-weight:600;color:var(--mut)}
+.ch{display:block;font-size:11px;line-height:1.25;margin-top:2px;padding:1px 4px;border-left:3px solid var(--bd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bg);border-radius:3px}
+.ch.ent{border-color:var(--ent);font-weight:600}.ch.cls{border-color:var(--cls)}.ch.tra{border-color:var(--tra)}.ch.ret{border-color:var(--ret)}
+.more{font-size:11px;color:var(--mut)}
+.note{color:var(--mut);font-size:13px}
+@media (prefers-reduced-motion:no-preference){.t{transition:background .15s}.t:hover{background:var(--sel)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Los Tiburones · 3E</h1>
+<p class="sub">Planificación y Evaluación de la EF · curso 2026/27 · tareas por día hasta el examen del 18 de enero</p>
+<div class="bar">
+ <div class="tabs" role="tablist">
+  <button role="tab" data-v="hoy" aria-selected="true">Hoy</button>
+  <button role="tab" data-v="agenda" aria-selected="false">Agenda</button>
+  <button role="tab" data-v="cal" aria-selected="false">Calendario</button>
+ </div>
+ <label>Ver tareas de <select id="who"></select></label>
+ <div class="leg"><span><i style="background:var(--ent)"></i>Entrega</span><span><i style="background:var(--cls)"></i>Clase</span><span><i style="background:var(--tra)"></i>Trabajo</span><span><i style="background:var(--ret)"></i>Reto / tabla</span></div>
+</div>
+<section id="hoy"></section>
+<section id="agenda" hidden></section>
+<section id="cal" hidden></section>
+<p class="note">Las casillas se guardan solo en este navegador. Las fechas marcadas como "confirmar" dependen de lo que responda la profesora.</p>
+</main>
+<script>
+const P={mi:"Mikel",ad:"Adrián",ga:"Gabriel",gu:"Guillermo",pa:"Pablo"};
+const DN=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const MN=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const D=s=>new Date(s+"T12:00:00");
+const T=[];
+const a=(d,w,y,x)=>T.push({d:(+d.slice(0,2)<6?"2027-":"2026-")+d,w,y,x});
+const each=(f,t,dow,fn)=>{for(let d=D(f);d<=D(t);d.setDate(d.getDate()+1))if(d.getDay()===dow)fn(iso(d).slice(5))};
+// Octubre
+a("10-15","all","cls","Teórica 13:30 (Aula 203): Tema 3 pts 6-8 y 10 + Tema 6. Los retos 1-4 se juegan aquí: mínimo 3 de 5 presentes");
+a("10-15","all","ret","Rellenar la Tabla 4 (autoevaluación), columna 14-15 octubre");
+a("10-15","ga","tra","Pasar los apuntes de la teórica al Word compartido");
+a("10-15","all","tra","Empezar a redactar vuestras secciones de la PDA");
+a("10-16","ad","tra","Escribir a la profesora (alba.praxedes@urjc.es): fecha de presentación de 3E y lugar, fecha del simulacro, y si 2E tiene portavoz");
+a("10-16","mi","tra","Crear el calendario del Planificador y subirlo a la carpeta (Reto 8)");
+a("10-16","ad","tra","Crear la tabla del Detective (5 miembros × 5 enemigos) y subirla (Reto 8)");
+a("10-16","gu","tra","Subir a la carpeta: Acuerdo Grupo 3E, fichas de las Prácticas 1-3 con reflexión y plantilla de la PDA. Dar acceso a la profesora (Retos 8 y 9)");
+a("10-18","all","tra","Terminar el borrador de vuestras secciones de la PDA");
+a("10-19","ga","tra","Unificar todas las secciones en un solo documento con la plantilla oficial");
+a("10-20","pa","tra","Revisar la PDA con la rúbrica (Tabla 2) y el formato APA 7. Pasar comentarios");
+a("10-20","all","tra","Corregir lo que os pase Pablo (revisión cruzada)");
+a("10-21","all","cls","Clase en aula (Estadio 002 o 2S4), probable 11:30-13:30: cerrar la PDA");
+a("10-22","ga","tra","Revisión de formato: márgenes 1,5 cm, tablas con título, ortografía. Exportar a PDF");
+a("10-22","pa","tra","Último chequeo de la rúbrica: 10 referencias más la legislación, tablas completas");
+a("10-22","ad","tra","Preparar el email: asunto TRABAJO GRUPO 3E, PDF adjunto, copia a la profesora");
+a("10-23","ad","ent","ENTREGA antes de las 23:00: enviar la PDA en PDF al portavoz de 1E, con copia a la profesora");
+a("10-23","ad","tra","Recibir la PDA de 2E (si no llega, avisar a la profesora) y compartirla con el grupo");
+a("10-24","all","tra","Leer la PDA de 2E y puntuar con la Tabla 2 vuestros criterios: Mikel 1-2, Adrián 3-4, Gabriel 5-6, Guillermo 7-8, Pablo 9-10");
+a("10-26","pa","tra","Consolidar puntuaciones y propuestas de mejora");
+a("10-27","ga","tra","Pasar la coevaluación a la planilla Word del campus virtual");
+a("10-27","pa","tra","Comprobar que la coevaluación es exhaustiva y propone mejoras (Tabla 1, criterios 3 y 4)");
+a("10-28","all","cls","Clase en aula: trabajo y coevaluación");
+a("10-28","all","ret","Rellenar la Tabla 4, columna 28-29 octubre");
+a("10-28","ad","ent","ENTREGA antes de las 23:00: coevaluación en Word SOLO a la profesora. Asunto: COEVALUACIÓN GRUPO 3E a GRUPO 2E");
+a("10-31","all","tra","Incorporar a la PDA los comentarios que recibáis de 1E");
+// Noviembre
+a("11-01","pa","tra","Revisión final de la PDA corregida y exportar a PDF");
+a("11-02","ad","ent","ENTREGA: enviar la PDA corregida en PDF solo a la profesora");
+a("11-03","mi","tra","Repartir la SdA (6 clases y parte general). Todos: leer las rúbricas de las Tablas 3 y 4");
+a("11-04","all","cls","Práctica 4 en pistas. Ficha completa y reflexión final el mismo día");
+a("11-06","ga","tra","SdA, parte general: datos, justificación, producto final, metodología AC y DUA para TDAH (borrador)");
+a("11-06","pa","tra","SdA, evaluación: 3 instrumentos (2 de aprendizaje y 1 de enseñanza) y checklist de 10 ítems (borrador)");
+a("11-08","ad","tra","SdA, clases 1 y 2: máximo 2 hojas cada una, con gráfico (borrador)");
+a("11-08","gu","tra","SdA, clases 3 y 4 (borrador)");
+a("11-08","mi","tra","SdA, clases 5 y 6 (borrador)");
+a("11-11","all","cls","Práctica 5 en pistas. Ficha completa y reflexión final el mismo día");
+a("11-15","all","tra","Repasar la SdA completa: todos debéis dominar las 6 clases, porque el sorteo elige a 3 presentadores");
+a("11-16","ga","tra","Unificar la SdA: máximo 6 hojas más las clases");
+a("11-17","pa","tra","Revisar la SdA con la rúbrica (Tabla 3) y APA: legislación más 5 citas");
+a("11-18","all","cls","Posible presentación de SdA según el Excel (18, 19 y 25 nov). CONFIRMAR fecha con la profesora");
+a("11-20","all","tra","Ensayo de la presentación: 3 clases en 50 minutos. Imprimir la checklist (hay que cumplir al menos el 80%)");
+a("11-22","all","tra","Segundo ensayo y repaso de la rúbrica de presentación (Tabla 4)");
+a("11-23","pa","tra","Último chequeo de la SdA y exportar a PDF");
+a("11-24","ad","ent","ENTREGA: enviar la SdA en PDF a la profesora (la presentación no hace falta)");
+a("11-25","all","cls","Clase práctica. Posible presentación según el Excel");
+a("11-26","all","ent","Presentación y defensa de la SdA según la Tabla 6 (26-27 nov, CONFIRMAR). Coevaluar a 3B y 3C y enviar las 2 coevaluaciones a la profesora ese mismo día");
+// Diciembre y enero
+a("12-02","all","cls","Clase práctica de grupo reducido");
+a("12-07","ga","tra","Unir PDA, SdA y tablas en el documento final completo");
+a("12-09","all","cls","Clase en aula: trabajo");
+a("12-09","pa","tra","Revisión final del documento completo");
+a("12-10","all","tra","Último chequeo del documento final y de la carpeta compartida");
+a("12-11","ad","ent","ENTREGA FINAL: subir el PDF completo al aula virtual");
+a("12-14","all","tra","Preparar la autoevaluación: puntos débiles de la SdA, mejoras de la asignatura y justificar la nota con la Tabla 4");
+a("12-16","all","ent","Tutoría por grupos: autoevaluación (Excel: 16-17 dic; Tabla 6: 17-18 dic, CONFIRMAR)");
+a("12-21","pa","tra","Preparar mapas mentales y resúmenes de los temas para el examen");
+a("12-28","all","ret","Practicar con preguntas tipo test de varias respuestas correctas (Reto 10: todos más de un 5 en el simulacro). Fecha del simulacro por confirmar");
+a("01-11","all","tra","Repaso final del temario y de las teóricas");
+a("01-18","all","ent","EXAMEN FINAL, 9:00 a 11:00");
+// Rutinas semanales
+each("2026-10-19","2026-12-14",1,d=>a(d,"mi","tra","Publicar en el grupo el reparto de tareas de la semana"));
+each("2026-10-22","2026-12-10",4,d=>{a(d,"all","cls","Teórica 13:30 (Aula 203). Asistencia recomendable: hay preguntas de reto");a(d,"ga","tra","Pasar los apuntes de la teórica al Word compartido");a(d,"ad","tra","Actualizar la tabla de enemigos del Detective")});
+each("2026-10-23","2026-12-11",5,d=>a(d,"gu","tra","Revisar que la carpeta compartida está completa y al día (fichas, tablas, calendario)"));
+each("2026-10-25","2027-01-10",0,d=>a(d,"all","tra","Sesión de estudio en casa (1 hora) para la asignatura"));
+T.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:(x.y==="ent"?-1:y.y==="ent"?1:0));
+T.forEach((t,i)=>t.i=i);
+let done={},filt="all",view="hoy",cm=0,sel=null;
+try{done=JSON.parse(localStorage.getItem("t3e")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("t3e",JSON.stringify(done))}catch(e){}};
+const vis=t=>filt==="all"||t.w==="all"||t.w.split(",").includes(filt);
+const whoL=t=>t.w==="all"?"Todos":t.w.split(",").map(k=>P[k]).join(", ");
+const row=t=>`<label class="t ${t.y}"><input type="checkbox" data-i="${t.i}" ${done[t.i]?"checked":""}><span><b class="w">${whoL(t)}</b>${t.x}</span></label>`;
+const fmt=s=>{const d=D(s);return DN[d.getDay()]+" "+d.getDate()+" de "+MN[d.getMonth()]};
+const today=iso(new Date());
+const sw=document.getElementById("who");
+sw.innerHTML='<option value="all">Todo el grupo</option>'+Object.entries(P).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+sw.onchange=()=>{filt=sw.value;render()};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));render()});
+document.addEventListener("change",e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined){done[i]=e.target.checked;save();render()}});
+const months=[[2026,9],[2026,10],[2026,11],[2027,0]];
+months.forEach((m,i)=>{if(today.slice(0,7)===m[0]+"-"+String(m[1]+1).padStart(2,"0"))cm=i});
+function renderHoy(){
+ const L=T.filter(vis);const now=L.filter(t=>t.d===today);
+ const late=L.filter(t=>t.d<today&&t.d>=iso(new Date(Date.now()-7*864e5))&&!done[t.i]);
+ const nxt=L.filter(t=>t.y==="ent"&&t.d>=today).slice(0,5);
+ const up=L.filter(t=>t.d>today).slice(0,0);
+ let nd=L.find(t=>t.d>today);
+ let h=`<div class="box"><h2>${fmt(today)}</h2>${now.length?now.map(row).join(""):'<p class="note">No hay tareas para hoy.'+(nd?" La siguiente es el "+fmt(nd.d)+".":"")+"</p>"}</div>`;
+ if(late.length)h+=`<div class="box"><h2>Pendiente de los últimos 7 días</h2>${late.map(t=>`<div class="note">${fmt(t.d)}</div>`+row(t)).join("")}</div>`;
+ h+=`<div class="box"><h2>Próximas entregas</h2>${nxt.map(t=>{const n=Math.round((D(t.d)-D(today))/864e5);return`<div class="cd"><span><b class="w">${fmt(t.d)}</b>${t.x}</span><em>${n===0?"hoy":n===1?"mañana":"en "+n+" días"}</em></div>`}).join("")||'<p class="note">No quedan entregas.</p>'}</div>`;
+ return h}
+function renderAgenda(){
+ const g={};T.filter(vis).forEach(t=>(g[t.d]=g[t.d]||[]).push(t));
+ return Object.keys(g).map(d=>`<div class="day ${d===today?"today":d<today?"past":""}" ${d===today?'id="hd"':""}><h3>${fmt(d)}</h3>${g[d].map(row).join("")}</div>`).join("")}
+function renderCal(){
+ const [y,m]=months[cm];const first=new Date(y,m,1);const off=(first.getDay()+6)%7;const nd=new Date(y,m+1,0).getDate();
+ let h=`<div class="mn">${months.map((q,i)=>`<button data-m="${i}" aria-pressed="${i===cm}">${MN[q[1]]} ${q[0]}</button>`).join("")}</div><div class="gw"><div class="grid">`+["lun","mar","mié","jue","vie","sáb","dom"].map(x=>`<div class="gh">${x}</div>`).join("");
+ for(let i=0;i<off;i++)h+='<div class="c o"></div>';
+ for(let d=1;d<=nd;d++){const s=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");const L=T.filter(t=>t.d===s&&vis(t));
+  h+=`<div class="c ${s===today?"td":""} ${s===sel?"sl":""}" data-d="${s}"><div class="n">${d}</div>${L.slice(0,3).map(t=>`<span class="ch ${t.y}">${t.w==="all"?"Todos":t.w.split(",").map(k=>P[k][0]).join("/")}: ${t.x}</span>`).join("")}${L.length>3?`<div class="more">+${L.length-3} más</div>`:""}</div>`}
+ h+="</div></div>";
+ if(sel){const L=T.filter(t=>t.d===sel&&vis(t));h+=`<div class="box" style="margin-top:12px"><h2>${fmt(sel)}</h2>${L.length?L.map(row).join(""):'<p class="note">Sin tareas este día.</p>'}</div>`}
+ else h+='<p class="note">Toca un día para ver todas sus tareas.</p>';
+ return h}
+function render(){
+ ["hoy","agenda","cal"].forEach(v=>document.getElementById(v).hidden=v!==view);
+ const el=document.getElementById(view);
+ el.innerHTML=view==="hoy"?renderHoy():view==="agenda"?renderAgenda():renderCal();
+ if(view==="cal"){el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{cm=+b.dataset.m;sel=null;render()});el.querySelectorAll(".c[data-d]").forEach(c=>c.onclick=()=>{sel=c.dataset.d;render()})}
+}
+render();
+</script>
+</body>
+</html>
